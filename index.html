@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AgroVert — v6‑lite | Hidroponía Vertical</title>
+  <meta name="description" content="AgroVert v6-lite: solución de agricultura hidropónica vertical con dashboard simulado y demo interactiva."/>
+  <link rel="icon" href="assets/favicon.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: { 50:'#f0fdf4',100:'#dcfce7',200:'#bbf7d0',300:'#86efac',400:'#4ade80',500:'#22c55e',600:'#16a34a',700:'#15803d',800:'#166534',900:'#14532d' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .glass { backdrop-filter: blur(8px); background: rgba(255,255,255,.65); }
+    .shadow-soft { box-shadow: 0 10px 25px rgba(0,0,0,.07); }
+    .card { transition: transform .2s ease, box-shadow .2s ease; }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 16px 28px rgba(0,0,0,.08); }
+    .fade-in { animation: fade .8s ease-out both; }
+    @keyframes fade { from {opacity:0; transform: translateY(8px)} to {opacity:1; transform: translateY(0)} }
+    .gradient-hero {
+      background: radial-gradient(1200px 600px at 80% -10%, rgba(34,197,94,.25), transparent 60%),
+                  radial-gradient(800px 400px at -10% 0%, rgba(34,197,94,.15), transparent 60%),
+                  linear-gradient(180deg, #ffffff 0%, #f8fff9 60%, #f3fff6 100%);
+    }
+  </style>
+</head>
+<body class="text-slate-800 selection:bg-brand-200/60">
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/80 glass border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="#inicio" class="flex items-center gap-3">
+          <img src="assets/logo_agrovert.svg" alt="AgroVert" class="h-8 w-8" />
+          <span class="font-semibold tracking-tight">AgroVert</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-6 text-sm">
+          <a href="#pmv" class="hover:text-brand-700">PMV</a>
+          <a href="#dashboard" class="hover:text-brand-700">Dashboard</a>
+          <a href="#equipo" class="hover:text-brand-700">Equipo</a>
+          <a href="#demo" class="px-3 py-1.5 rounded-full bg-brand-600 text-white hover:bg-brand-700">Probar demo</a>
+        </nav>
+        <button id="menuBtn" class="md:hidden inline-flex items-center justify-center rounded-md p-2 text-slate-700 hover:bg-slate-100" aria-label="Abrir menú">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+      <div id="mobileMenu" class="md:hidden hidden pb-4">
+        <div class="flex flex-col gap-2 text-sm">
+          <a href="#pmv" class="py-1">PMV</a>
+          <a href="#dashboard" class="py-1">Dashboard</a>
+          <a href="#equipo" class="py-1">Equipo</a>
+          <a href="#demo" class="py-1 px-3 rounded bg-brand-600 text-white w-max">Probar demo</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="inicio" class="gradient-hero">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+        <div class="fade-in">
+          <h1 class="text-4xl sm:text-5xl font-semibold leading-tight tracking-tight">
+            AgroVert v6‑lite: <span class="text-brand-700">prototipo interactivo</span>
+          </h1>
+          <p class="mt-4 text-slate-600 text-lg">Incluye <b>dashboard simulado</b>, <b>demo de caudal</b> y descripción de PMV.</p>
+          <div class="mt-6 flex items-center gap-3">
+            <a href="#dashboard" class="px-5 py-3 rounded-xl bg-brand-600 text-white hover:bg-brand-700 shadow-soft">Ver dashboard</a>
+          </div>
+          <div class="mt-6 text-xs text-slate-500">Actualización: 2025-08-25</div>
+        </div>
+        <div class="relative">
+          <img src="assets/hero_hydroponics.jpg" alt="Sistema hidropónico vertical" class="rounded-2xl shadow-soft w-full object-cover h-[360px]" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PMV -->
+  <section id="pmv" class="py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-semibold tracking-tight">PMV (Producto Mínimo Viable)</h2>
+      <div class="grid md:grid-cols-3 gap-5 mt-6">
+        <div class="p-6 border rounded-2xl card">
+          <h3 class="font-semibold">Hipótesis</h3>
+          <p class="text-sm text-slate-600">Costo inicial &lt; CLP 250.000, ahorro ≥ 80% de agua, y uso semanal &gt; 3 sesiones.</p>
+        </div>
+        <div class="p-6 border rounded-2xl card">
+          <h3 class="font-semibold">Experimentos</h3>
+          <p class="text-sm text-slate-600">Piloto con 5 familias (4 semanas). Métricas: litros, cosecha/m² y encuestas NPS.</p>
+        </div>
+        <div class="p-6 border rounded-2xl card">
+          <h3 class="font-semibold">Éxito</h3>
+          <p class="text-sm text-slate-600">&gt;20% producción/m², &lt;10 alertas críticas/mes, NPS ≥ 50.</p>
+        </div>
+      </div>
+      <!-- Demo caudal -->
+      <div id="demo" class="mt-10 p-6 rounded-2xl border bg-slate-50">
+        <h3 class="font-semibold">Demo: simulador de caudal</h3>
+        <input id="flowRange" type="range" min="0" max="100" value="60" class="w-full mt-3">
+        <span id="flowValue" class="ml-3 font-semibold">60</span>
+        <p id="statusText" class="text-sm text-slate-600 mt-2">El caudal mantiene oxigenación adecuada.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dashboard simulado -->
+  <section id="dashboard" class="py-16 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-semibold tracking-tight">Dashboard de Sensores (Simulado)</h2>
+      <div class="grid md:grid-cols-3 gap-6 mt-8">
+        <div class="p-6 border rounded-2xl bg-white">
+          <h3 class="font-semibold">pH</h3>
+          <canvas id="phChart" height="140"></canvas>
+        </div>
+        <div class="p-6 border rounded-2xl bg-white">
+          <h3 class="font-semibold">Conductividad (CE)</h3>
+          <canvas id="ceChart" height="140"></canvas>
+        </div>
+        <div class="p-6 border rounded-2xl bg-white">
+          <h3 class="font-semibold">Temperatura</h3>
+          <canvas id="tChart" height="140"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Equipo -->
+  <section id="equipo" class="py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-semibold tracking-tight">Equipo</h2>
+      <div class="grid md:grid-cols-4 gap-5 mt-6">
+        <div class="p-6 border rounded-2xl bg-white card"><h3 class="font-semibold">Oscar Torres Torres</h3></div>
+        <div class="p-6 border rounded-2xl bg-white card"><h3 class="font-semibold">Ximena Torres Rojas</h3></div>
+        <div class="p-6 border rounded-2xl bg-white card"><h3 class="font-semibold">Javier Sardua López</h3></div>
+        <div class="p-6 border rounded-2xl bg-white card"><h3 class="font-semibold">Elmer Domínguez</h3></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-10 border-t">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm text-slate-600">
+      © 2025 AgroVert — Grupo 7 (UNAB)
+    </div>
+  </footer>
+
+  <script>
+    // Menú móvil
+    document.getElementById('menuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+    // Demo caudal
+    const flowRange = document.getElementById('flowRange');
+    const flowValue = document.getElementById('flowValue');
+    const statusText = document.getElementById('statusText');
+    function updateStatus(v) {
+      flowValue.textContent = v;
+      if (v < 30) statusText.textContent = "Bajo caudal";
+      else if (v > 85) statusText.textContent = "Exceso de caudal";
+      else statusText.textContent = "El caudal mantiene oxigenación adecuada.";
+    }
+    flowRange.addEventListener('input', e => updateStatus(e.target.value));
+    updateStatus(flowRange.value);
+
+    // Dashboard simulado
+    function mkChart(ctx, label, color) {
+      return new Chart(ctx, {
+        type:'line',
+        data:{labels:[], datasets:[{label,data:[],borderColor:color,tension:.3}]},
+        options:{animation:false,plugins:{legend:{display:false}}}
+      });
+    }
+    const phC=mkChart(document.getElementById('phChart'),'pH','#16a34a');
+    const ceC=mkChart(document.getElementById('ceChart'),'CE','#0ea5e9');
+    const tC=mkChart(document.getElementById('tChart'),'Temp','#f59e0b');
+
+    let tick=0;
+    setInterval(()=>{
+      tick++;
+      const ph=6+0.1*Math.sin(tick/5)+(Math.random()-0.5)*0.1;
+      const ce=1.5+0.2*Math.sin(tick/4)+(Math.random()-0.5)*0.1;
+      const t=22+Math.sin(tick/6)+(Math.random()-0.5)*0.5;
+      [ [phC,ph],[ceC,ce],[tC,t] ].forEach(([c,v])=>{
+        c.data.labels.push(tick);
+        c.data.datasets[0].data.push(v.toFixed(2));
+        if(c.data.labels.length>20){c.data.labels.shift();c.data.datasets[0].data.shift();}
+        c.update();
+      });
+    },2000);
+  </script>
+</body>
+</html>
